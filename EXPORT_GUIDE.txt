@@ -1,0 +1,45 @@
+CODEMENTOR - HOW TO EXPORT THE DESKTOP APP (Windows)
+====================================================
+Do this in your project folder:
+  C:\Vault\My MCA Degree\My 4th Sem notes and Stuff\Project\codementor
+
+BEFORE YOU START (one time)
+  1. Close every CodeMentor window.
+  2. Make sure the app works first: double-click run-codementor.bat. The logo must show 2026-11-05.1,
+     tabs must appear at the top, and a program that uses input() must work. Close it again.
+  3. Have internet on (the first build downloads build tools, about 200-300 MB).
+
+EXPORT
+  1. Double-click  build-installer.bat  (project root, next to the backend and frontend folders).
+     If Windows asks, choose "Run anyway".
+  2. Wait. Four steps print on screen; the first run can take 5-15 minutes:
+       [1/4] builds the backend into a standalone program (PyInstaller)
+       [2/4] installs the screen dependencies
+       [3/4] prepares the installer settings
+       [4/4] builds the installer
+  3. When it says "Done", open:   frontend\release\
+     Your installer is the file:  CodeMentor Setup <version>.exe
+  4. Double-click it, choose an install folder, finish. Use the desktop shortcut to start CodeMentor.
+
+FIRST START OF THE INSTALLED APP
+  - It asks for your Groq API key: click "Open settings file", paste the key after GROQ_API_KEY= (no spaces,
+    no quotes), save, and restart CodeMentor. Without a key you can still write and run code; the AI tutor
+    just will not answer. The file lives at  %APPDATA%\CodeMentor\.env
+  - To bake YOUR key into an installer that stays on your own computer, run these two lines instead:
+        set INCLUDE_KEY=1
+        build-installer.bat
+    Never share an installer built that way: anyone can read the key from it.
+
+IF SOMETHING GOES WRONG
+  - "symbolic link" / "A required privilege is not held" error: right-click build-installer.bat and choose
+    "Run as administrator" (or turn on Developer Mode in Windows Settings), then run it again.
+  - "backend\venv not found": create it once:  cd backend, python -m venv venv, venv\Scripts\activate,
+    pip install -r requirements.txt
+  - Windows SmartScreen says "unknown publisher": click More info, then Run anyway. The installer is not
+    signed (signing costs money); this is normal for a student project.
+  - Antivirus blocks codementor-backend.exe: it is a PyInstaller program that is not signed; allow it.
+  - The installed app is blank or says it cannot reach the backend: close it fully (Task Manager, end
+    "CodeMentor"), start it again, and check the key file above.
+  - Learner programs in the INSTALLED app run on a Python bundled inside it, so Python does not need to be
+    installed, but only the standard library works (listed in backend\stdlib_for_learners.txt).
+  - For the report: say that the installer was built and tested on your own Windows machine.

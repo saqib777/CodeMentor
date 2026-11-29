@@ -1,0 +1,42 @@
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python build artifacts
+backend/build_tmp/
+backend/dist/
+build/
+dist/
+
+# Node dependencies
+node_modules/
+
+# Frontend build output
+frontend/dist/
+frontend/release/
+
+# Installer/build artifacts
+*.exe
+*.msi
+*.app
+*.dmg
+
+# Logs
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

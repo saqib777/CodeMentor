@@ -1,0 +1,16 @@
+CODEMENTOR - COMPLETE PROJECT (fresh start)
+===========================================
+1. Extract this zip into a NEW folder (for example ...\Project\codementor-fresh). When you open that folder you
+   must see backend, frontend and setup-first-time.bat directly inside. If you only see one folder, open it.
+2. Double-click  setup-first-time.bat   (needs Python 3.10+ and Node.js installed, plus internet; ~10 minutes).
+   It creates the Python environment, installs everything, and asks you to paste your Groq key.
+3. Double-click  run-codementor.bat     to start the app. The logo shows build 2026-11-05.1.
+4. To make the setup file (installer): see EXPORT_GUIDE.txt (run build-installer.bat as administrator).
+
+Add the Groq key later: create the file backend\.env containing one line:  GROQ_API_KEY=your_key_here
+(if Windows will not let you, put the same line in  %USERPROFILE%\.codementor.env  - the app reads that too).
+
+Custom app icon: put your icon as  frontend\build\icon.ico  (it must contain a 256x256 image). The installer
+build picks it up automatically.
+
+Check the project any time with  check-update.bat  - it lists anything missing.

@@ -1,0 +1,105 @@
+/* CodeMentor - extra theme: scrollbars, tabs, badges. Imported after App.css. */
+
+/* ---------- Scrollbars (match the purple/pink theme, no arrow buttons) ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(124, 92, 255, 0.75), rgba(255, 93, 143, 0.75));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+  min-height: 36px;
+  min-width: 36px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7c5cff, #ff5d8f);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #9a82ff, #ff7aa6);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---------- Smooth scrolling everywhere ---------- */
+.chat-log, .hints-list, .terminal, .picker-list, .settings-panel, .tabstrip {
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+/* The exercise list is vertical only (the old horizontal bar came from long text overflowing). */
+.picker-list { overflow-x: hidden; overflow-y: auto; padding-right: 4px; }
+.picker-item { width: 100%; }
+.picker-panel { width: 460px; }
+
+/* ---------- Title bar with tabs ---------- */
+.workspaces { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.workspace { flex: 1; min-height: 0; flex-direction: column; }
+
+.titlebar {
+  display: flex; align-items: flex-end; gap: 14px; flex-shrink: 0;
+  padding: 6px 10px 0 14px;
+  background: linear-gradient(90deg, #211f2e, #241b33 60%, #1d1b27);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+}
+.titlebar .brand { margin-bottom: 9px; margin-right: 0; flex-shrink: 0; }
+.titlebar .win-controls { align-self: center; margin-left: 0; }
+.titlebar-spacer { flex: 1; min-width: 20px; }
+
+.tabstrip { display: flex; align-items: flex-end; overflow-x: auto; overflow-y: hidden; min-width: 0; max-width: calc(100vw - 330px); }
+.tabstrip::-webkit-scrollbar { height: 4px; }
+
+.tab, .tab-new { -webkit-app-region: no-drag; }
+.tab {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  max-width: 220px; padding: 7px 8px 7px 14px; margin-right: 2px;
+  font-size: 12.5px; color: var(--muted); cursor: pointer;
+  background: var(--panel); border: 1px solid var(--border); border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  transition: background 0.15s, color 0.15s;
+}
+.tab:hover { color: var(--text); background: var(--panel2); }
+.tab.active { color: var(--text); background: var(--bg); box-shadow: inset 0 2px 0 var(--accent); }
+.tab-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab-dirty { color: var(--minor); font-size: 10px; }
+.tab-run { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 6px var(--teal); animation: tabpulse 1.2s ease-in-out infinite; }
+@keyframes tabpulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.tab-close {
+  width: 18px; height: 18px; line-height: 16px; padding: 0; border: none; border-radius: 6px;
+  background: transparent; color: var(--muted); font-size: 15px; cursor: pointer;
+}
+.tab-close:hover { background: var(--major); color: #fff; }
+.tab-new {
+  width: 28px; height: 26px; margin: 0 0 3px 4px; border: none; border-radius: 8px; flex-shrink: 0;
+  background: transparent; color: var(--muted); font-size: 18px; cursor: pointer;
+}
+.tab-new:hover { background: var(--panel2); color: var(--text); }
+
+/* ---------- Terminal toolbar ---------- */
+.term-bar-row { display: flex; align-items: center; justify-content: space-between; }
+.term-clear {
+  background: transparent; color: var(--muted); border: 1px solid #454262; border-radius: 6px;
+  padding: 1px 10px; font-size: 11px; cursor: pointer;
+}
+.term-clear:hover:not(:disabled) { color: var(--text); border-color: var(--accent); }
+.term-clear:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- Exercise picker: groups and badges ---------- */
+.picker-group {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  margin: 12px 2px 6px;
+}
+.picker-group:first-child { margin-top: 2px; }
+.picker-item { margin-bottom: 8px; display: block; }
+.badge {
+  display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.04em; vertical-align: middle;
+  border: 1px solid transparent;
+}
+.badge-warmup { color: #b9b4d6; border-color: #454262; }
+.badge-easy { color: #38e0c4; border-color: rgba(56, 224, 196, 0.45); }
+.badge-medium { color: #ffb84d; border-color: rgba(255, 184, 77, 0.45); }
+.badge-hard { color: #ff5d8f; border-color: rgba(255, 93, 143, 0.5); }
+.picker-topic { margin-left: 8px; font-size: 10.5px; font-weight: 400; color: var(--muted); }
